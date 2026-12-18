@@ -35,5 +35,10 @@ This file tracks completed phases, verified outputs, and key decisions so work c
 - Implemented `src/api/app.py` (`/health/live`, `/health/ready`, `/metrics`, `/v1/auth/whoami`, `/v1/requests`, `/v1/approvals/*`, `/v1/audit`, `/v1/eval`, generic 500 handler).
 - Verified: 33/33 tests passed (including API integration & security tests), `ruff` passed, `mypy src` passed (0 issues).
 
+## Phase 6 — Streamlit UI (Completed)
+- Implemented `src/ui/client.py` (HTTP-only `OpsApiClient` with timeout & error handling; zero DB/agent/LLM imports).
+- Implemented `src/ui/views.py` and `src/ui/app.py` (Submit Request, Approval Queue with HIGH-risk confirmation, History & Audit, Evaluation Dashboard, System Status).
+- Verified: `tests/ui/test_phase6_ui.py` (2/2 `AppTest` tests passed), `ruff` passed, `mypy src` passed (0 issues).
+
 ## Screenshots To Add
 - (To be populated in Phase 6/9 if captured via browser tool, otherwise listed here.)
