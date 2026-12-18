@@ -18,5 +18,11 @@ This file tracks completed phases, verified outputs, and key decisions so work c
 - Implemented `src/knowledge/retriever.py` (`HybridRetriever` with FAISS + fastembed/HashingEmbedder + keyword overlap and similarity threshold gating).
 - Verified: 9/9 unit tests passed, `ruff` passed, `mypy src` passed (0 issues).
 
+## Phase 3 — Tools Layer (Completed)
+- Implemented `src/tools/registry.py` (Pydantic input/output validation, risk levels `LOW`/`MEDIUM`/`HIGH`, timeouts, tenacity backoff+jitter retries for idempotent tools).
+- Implemented `src/tools/http_client.py` (allowlisted HTTPS client with private/link-local/metadata IP blocking, DNS check, and redirect blocking).
+- Implemented `src/tools/builtin.py`: `search_knowledge_base`, `lookup_customer_order`, `calculate_sla_credit` (deterministic), `create_ticket` (idempotent), `draft_email`, `send_email` (HIGH), `issue_refund` (HIGH), `fetch_external_status`.
+- Verified: 16/16 tests passed (unit + SSRF security), `ruff` passed, `mypy src` passed (0 issues).
+
 ## Screenshots To Add
 - (To be populated in Phase 6/9 if captured via browser tool, otherwise listed here.)

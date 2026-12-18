@@ -1,10 +1,11 @@
 # TODO — What Should Be Done
 
-## Immediate (Phase 3 — Tools Layer)
-- [ ] Tool registry with Pydantic schemas, timeouts, retries, risk levels (`LOW`/`MEDIUM`/`HIGH`)
-- [ ] Implement `search_knowledge_base`, `lookup_customer_order`, `calculate_sla_credit`, `create_ticket` (idempotent), `draft_email`, `send_email` (HIGH), `issue_refund` (HIGH)
-- [ ] Implement 1 real free external HTTP tool with SSRF protection & domain allowlist
-- [ ] Unit/security tests + commit
+## Immediate (Phase 4 — Agent Workflow, HITL & Hallucination Guard)
+- [ ] `LLMClient` interface (`GeminiClient`, `GroqClient`, `FakeLLM`) + circuit breaker + failover
+- [ ] LangGraph workflow (`intake`, `classify_and_plan`, `retrieve`, `act`, `synthesize`, `verify`, `approval_gate`, `finalize`)
+- [ ] Hallucination controls (grounded-only prompt, citation span check, numeric/entity check, LLM-as-judge, confidence thresholds)
+- [ ] SQLite checkpointing + HITL interrupt/resume/expire/reject/edit-then-approve
+- [ ] Unit/integration/failure/security tests + commit
 - [ ] Phase 3: Tools layer (strict registry, schemas, deterministic refund/SLA tools, idempotent ticket tool, SSRF-safe external HTTP tool, tests)
 - [ ] Phase 4: Agent workflow (LangGraph 8-node graph, `LLMClient` + `FakeLLM` + failover/circuit-breaker, hallucination guardrails, HITL checkpoint/resume)
 - [ ] Phase 5: FastAPI backend + security hardening (RBAC, rate limiting, headers, health/ready, audit, approvals endpoints)
