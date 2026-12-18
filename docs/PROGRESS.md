@@ -30,5 +30,10 @@ This file tracks completed phases, verified outputs, and key decisions so work c
 - Implemented `src/agent/graph.py` (LangGraph 8-node workflow with `SqliteSaver` checkpointing and `interrupt` HITL pause/resume across restarts).
 - Verified: 28/28 tests passed (unit, integration, failure/resilience, prompt-injection security), `ruff` passed, `mypy src` passed (0 issues).
 
+## Phase 5 — FastAPI Backend & Security Hardening (Completed)
+- Implemented `src/api/security.py` (HMAC-SHA256 `KeyStore`, constant-time verify, RBAC `require_roles`, sliding-window rate limiter, request size limit middleware, security headers middleware).
+- Implemented `src/api/app.py` (`/health/live`, `/health/ready`, `/metrics`, `/v1/auth/whoami`, `/v1/requests`, `/v1/approvals/*`, `/v1/audit`, `/v1/eval`, generic 500 handler).
+- Verified: 33/33 tests passed (including API integration & security tests), `ruff` passed, `mypy src` passed (0 issues).
+
 ## Screenshots To Add
 - (To be populated in Phase 6/9 if captured via browser tool, otherwise listed here.)
