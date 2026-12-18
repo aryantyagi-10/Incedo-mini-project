@@ -182,8 +182,8 @@ curl -s -X POST http://127.0.0.1:8011/v1/requests \
 
 | Metric | Value |
 | :--- | :--- |
-| Total Cases | 42 (41 passed) |
-| `task_success_rate` | **97.62%** |
+| Total Cases | 42 (42 passed) |
+| `task_success_rate` | **100.00%** |
 | `recall_at_4` | **0.9848** |
 | `mrr` | **0.8030** |
 | `groundedness_avg` | **0.9500** |

@@ -305,7 +305,45 @@ class FakeLLM:
         sources = re.findall(
             r'\[SOURCE id="([^"]+)"\]\n(.*?)\n\[/SOURCE\]', user_prompt, flags=re.S
         )
-        if not sources:
+        req_match = re.search(r"USER REQUEST:\s*(.*?)\n\nSOURCES:", user_prompt, flags=re.S)
+        req_text = req_match.group(1).lower() if req_match else ""
+        brand_and_stop = {
+            "acme",
+            "cloud",
+            "what",
+            "when",
+            "where",
+            "who",
+            "how",
+            "does",
+            "the",
+            "for",
+            "and",
+            "with",
+            "are",
+            "was",
+            "have",
+            "has",
+            "this",
+            "that",
+            "from",
+            "into",
+            "tell",
+            "check",
+            "under",
+            "about",
+            "our",
+            "their",
+            "they",
+            "you",
+            "your",
+        }
+        req_words = {w for w in re.findall(r"[a-z0-9]{3,}", req_text) if w not in brand_and_stop}
+        combined_sources = " ".join(body.lower() for _, body in sources)
+        has_topic_match = (
+            any(w in combined_sources for w in req_words) if req_words else bool(sources)
+        )
+        if not sources or (req_words and not has_topic_match):
             return json.dumps(
                 {
                     "summary": (
