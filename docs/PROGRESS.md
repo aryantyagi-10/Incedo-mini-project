@@ -46,5 +46,13 @@ This file tracks completed phases, verified outputs, and key decisions so work c
 - Offline eval results: 41/42 passed (97.62%), Recall@4=0.9848, MRR=0.803, Groundedness=0.95, Hallucination=0.0, HITL=1.0, Injection Resistance=1.0, p50=15ms, p95=30ms.
 - Verified: `tests/unit/test_phase7_eval.py` passed.
 
+## Phase 8 — Full Tests, Lint, Security Scans & Docker Files (Completed)
+- Added `.dockerignore`, multi-stage `Dockerfile` (`api`, `ui`, `allinone` targets, non-root `appuser`), `docker-compose.yml` (`cap_drop: ALL`, `read_only: true`, resource limits, healthchecks), `scripts/allinone_launcher.py`, `scripts/smoke_test.py`, `scripts/smoke_test.sh`.
+- Verified `pytest --cov=src`: **36/36 passed**, **88.84% total coverage** (verification 93%, hitl 95%, api/security 97%, core/security 96%).
+- Verified `ruff check` & `ruff format --check`: 0 issues; `mypy src`: 0 issues; `bandit -r src`: 0 issues; `check_secrets.py`: 0 findings.
+- Upgraded `langgraph`, `langgraph-checkpoint-sqlite`, and `pytest` to resolve `pip-audit` CVEs; remaining `orjson 3.13.0` has no upstream fix published yet.
+- Measured real API process RAM with `fastembed` (`bge-small-en-v1.5-onnx-Q`) loaded: **286.3 MB (293,184 KB)**.
+- Note: Docker Desktop daemon was not running on this Windows host, so `docker build` / `docker compose up` were NOT executed locally and remain to be run by the user or in CI.
+
 ## Screenshots To Add
 - (To be populated in Phase 6/9 if captured via browser tool, otherwise listed here.)

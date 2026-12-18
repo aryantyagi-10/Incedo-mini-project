@@ -530,7 +530,7 @@ class OpsAgentService:
             "raw_input": query,
             "started_at": time.monotonic(),
             "step_count": 0,
-            "token_usage": 0,
+            "token_usage": 0,  # nosec B105 - integer counter, not a credential
             "reasoning_steps": [],
             "tool_calls": [],
             "actions_proposed": [],
@@ -538,7 +538,7 @@ class OpsAgentService:
         }
         config = {"configurable": {"thread_id": thread_id}}
         try:
-            result = self._graph.invoke(initial_state, config=config)  # type: ignore[arg-type]
+            result = self._graph.invoke(initial_state, config=config)  # type: ignore[call-overload]
         except Exception as exc:
             record_dead_letter(
                 self.settings.sqlite_db_path,
@@ -596,5 +596,5 @@ class OpsAgentService:
             "reason": reason,
             "payload": payload,
         }
-        result = self._graph.invoke(Command(resume=resume_payload), config=config)  # type: ignore[arg-type]
+        result = self._graph.invoke(Command(resume=resume_payload), config=config)  # type: ignore[call-overload]
         return AgentResponse.model_validate(result["final_response"])
