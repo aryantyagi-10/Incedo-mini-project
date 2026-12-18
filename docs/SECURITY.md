@@ -1,0 +1,14 @@
+# Security Architecture & STRIDE Threat Model
+
+This document maps each STRIDE threat category to concrete controls implemented in code and the automated tests that verify them.
+
+## STRIDE Mapping
+
+| Threat | Target / Scenario | Mitigation Implemented | Verifying Test(s) |
+| :--- | :--- | :--- | :--- |
+| **Spoofing** | Unauthorized API access or forged keys | HMAC-SHA256 hashed API keys with pepper and constant-time comparison (`hmac.compare_digest`); role-based access control (`submitter`, `approver`, `admin`) enforced on API. | `tests/unit/test_phase1_core.py::test_api_key_hashing_and_verification`, `tests/security/test_api_security.py::test_auth_and_rbac_enforcement` |
+| **Tampering** | SQL injection, malformed args, approval replay | Parameterized SQLite queries only; Pydantic v2 strict input/output schemas on all API & tool calls; single-use TTL-bound approvals; idempotency keys. | `tests/unit/test_phase3_tools.py::test_tool_validation_unknown_and_timeout`, `tests/unit/test_phase3_tools.py::test_ticket_and_refund_idempotency`, `tests/integration/test_phase4_agent_hitl.py::test_hitl_interrupt_and_restart_resume_approval` |
+| **Repudiation** | Unattributed actions or missing audit trail | Structured JSON logs with `trace_id`; SQLite `audit_logs` recording every workflow outcome, actor role, and approval decision. | `tests/unit/test_phase1_core.py::test_json_logging_includes_trace_id_and_redacts_pii`, `tests/integration/test_phase5_api.py::test_api_submit_and_hitl_approval_flow` |
+| **Information Disclosure** | PII/secret leakage in logs, UI, or containers | Regex PII/secret redaction (`redact_pii`) in logs & audit trail; UI isolated from DB/LLM keys; no client stack traces; non-root Docker + `read_only` + `cap_drop: ALL`; `unsafe_allow_html=True` forbidden. | `tests/unit/test_phase1_core.py::test_pii_redaction`, `tests/security/test_api_security.py::test_security_headers_and_oversized_payload`, `tests/ui/test_phase6_ui.py::test_ui_login_submit_and_xss_escaping` |
+| **Denial of Service** | Floods, oversized payloads, hung LLM/tools | Sliding-window per-key/IP rate limiting (`429 Retry-After`); request size limit middleware (`413`); global/tool/LLM timeouts; step & token budgets; per-provider circuit breakers. | `tests/security/test_api_security.py::test_rate_limiting_enforced`, `tests/failure/test_phase4_resilience.py::test_circuit_breaker_opens_and_recovers` |
+| **Elevation of Privilege** | Prompt injection, SSRF, bypassing HITL | Direct & indirect prompt-injection screening; `<untrusted_data>` delimiting & instruction hierarchy; code-enforced `HIGH`-risk HITL gate; SSRF-protected HTTPS client (domain allowlist, private/link-local/metadata IP block, DNS & redirect checks). | `tests/security/test_prompt_injection.py`, `tests/security/test_ssrf.py`, `tests/integration/test_phase4_agent_hitl.py::test_hitl_reject_requires_reason_and_ttl_expiry` |

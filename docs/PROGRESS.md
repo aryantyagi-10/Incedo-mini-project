@@ -54,5 +54,12 @@ This file tracks completed phases, verified outputs, and key decisions so work c
 - Measured real API process RAM with `fastembed` (`bge-small-en-v1.5-onnx-Q`) loaded: **286.3 MB (293,184 KB)**.
 - Note: Docker Desktop daemon was not running on this Windows host, so `docker build` / `docker compose up` were NOT executed locally and remain to be run by the user or in CI.
 
+## Phase 9 — Docs, README & Final Repo Check (Completed)
+- Added `SECURITY.md`, `docs/SECURITY.md` (STRIDE -> mitigation -> test mapping), `docs/DEPLOYMENT.md` (verified Render & Hugging Face Spaces Docker limits), and `README.md` (architecture Mermaid diagram, real captured sample, real eval numbers, `<OWNER>/<REPO>` placeholders).
+- Verified `git status` and `git ls-files` contain zero secrets, `.db` files, or vector index artifacts.
+- Note: UI screenshots were not captured via browser tool and remain listed under Screenshots To Add.
+
 ## Screenshots To Add
-- (To be populated in Phase 6/9 if captured via browser tool, otherwise listed here.)
+- Submit Request page screenshot (`docs/images/submit.png`)
+- Approval Queue page screenshot (`docs/images/approvals.png`)
+- Evaluation Dashboard screenshot (`docs/images/eval.png`)
