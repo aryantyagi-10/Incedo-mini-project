@@ -76,7 +76,7 @@ strict = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
-addopts = "-q --strict-markers"
+addopts = "-q --strict-markers -p no:faulthandler"
 markers = [
     "unit: Unit tests",
     "integration: Integration tests",

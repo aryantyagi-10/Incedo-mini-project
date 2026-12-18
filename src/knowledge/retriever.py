@@ -5,13 +5,19 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import re
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Protocol
 
-import faiss
 import numpy as np
 from pydantic import BaseModel, Field
+
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+try:
+    import faiss
+except (ImportError, OSError):  # pragma: no cover
+    faiss = None  # type: ignore[assignment]
 
 from src.core.logging import get_logger
 
@@ -148,6 +154,20 @@ def chunk_markdown_file(path: Path) -> list[KnowledgeChunk]:
     return chunks
 
 
+class NumpyFlatIPIndex:
+    """Exact inner-product fallback index when FAISS native DLL is unavailable."""
+
+    def __init__(self, vectors: np.ndarray) -> None:
+        self.vectors = vectors.astype(np.float32)
+
+    def search(self, query: np.ndarray, k: int) -> tuple[np.ndarray, np.ndarray]:
+        scores = query.astype(np.float32) @ self.vectors.T
+        top_k = min(k, self.vectors.shape[0])
+        idx = np.argsort(-scores, axis=1)[:, :top_k]
+        top_scores = np.take_along_axis(scores, idx, axis=1)
+        return top_scores, idx
+
+
 class HybridRetriever:
     """FAISS + keyword overlap hybrid retriever with persistent index and threshold."""
 
@@ -163,7 +183,7 @@ class HybridRetriever:
         self.similarity_threshold = similarity_threshold
         self.embedder: Embedder = embedder or FastEmbedder()
         self._chunks: list[KnowledgeChunk] = []
-        self._index: faiss.Index | None = None
+        self._index: Any = None
 
     @property
     def is_ready(self) -> bool:
@@ -183,10 +203,14 @@ class HybridRetriever:
             return 0
 
         vectors = self.embedder.embed([c.content for c in chunks])
-        index = faiss.IndexFlatIP(vectors.shape[1])
-        index.add(vectors)
+        if faiss is not None:
+            index: Any = faiss.IndexFlatIP(vectors.shape[1])
+            index.add(vectors)
+            faiss.write_index(index, str(self.index_dir / "knowledge.faiss"))
+        else:
+            index = NumpyFlatIPIndex(vectors)
+            np.save(str(self.index_dir / "knowledge.npy"), vectors)
 
-        faiss.write_index(index, str(self.index_dir / "knowledge.faiss"))
         meta_payload = [c.model_dump(exclude={"score"}) for c in chunks]
         (self.index_dir / "chunks.json").write_text(
             json.dumps(meta_payload, indent=2), encoding="utf-8"
@@ -200,9 +224,16 @@ class HybridRetriever:
     def load_or_build(self) -> int:
         """Load persisted FAISS index if present, otherwise build from knowledge_dir."""
         faiss_path = self.index_dir / "knowledge.faiss"
+        npy_path = self.index_dir / "knowledge.npy"
         meta_path = self.index_dir / "chunks.json"
-        if faiss_path.exists() and meta_path.exists():
+        if meta_path.exists() and faiss is not None and faiss_path.exists():
             self._index = faiss.read_index(str(faiss_path))
+            raw_meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            self._chunks = [KnowledgeChunk(**item) for item in raw_meta]
+            return len(self._chunks)
+        if meta_path.exists() and npy_path.exists():
+            vectors = np.load(str(npy_path))
+            self._index = NumpyFlatIPIndex(vectors)
             raw_meta = json.loads(meta_path.read_text(encoding="utf-8"))
             self._chunks = [KnowledgeChunk(**item) for item in raw_meta]
             return len(self._chunks)

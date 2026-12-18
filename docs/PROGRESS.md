@@ -24,5 +24,11 @@ This file tracks completed phases, verified outputs, and key decisions so work c
 - Implemented `src/tools/builtin.py`: `search_knowledge_base`, `lookup_customer_order`, `calculate_sla_credit` (deterministic), `create_ticket` (idempotent), `draft_email`, `send_email` (HIGH), `issue_refund` (HIGH), `fetch_external_status`.
 - Verified: 16/16 tests passed (unit + SSRF security), `ruff` passed, `mypy src` passed (0 issues).
 
+## Phase 4 — Agent Workflow, HITL & Hallucination Guard (Completed)
+- Implemented `src/llm/client.py` (`GeminiClient`, `GroqClient`, `FakeLLM`, `CircuitBreaker`, `ResilientLLMClient` with retries, failover, and token budget).
+- Implemented `src/agent/models.py`, `src/agent/verification.py` (all 6 hallucination controls + prompt-injection screening), and `src/agent/hitl.py` (SQLite approvals with TTL, single-use, audit logs, dead-letter queue).
+- Implemented `src/agent/graph.py` (LangGraph 8-node workflow with `SqliteSaver` checkpointing and `interrupt` HITL pause/resume across restarts).
+- Verified: 28/28 tests passed (unit, integration, failure/resilience, prompt-injection security), `ruff` passed, `mypy src` passed (0 issues).
+
 ## Screenshots To Add
 - (To be populated in Phase 6/9 if captured via browser tool, otherwise listed here.)
