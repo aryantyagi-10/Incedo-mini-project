@@ -40,5 +40,11 @@ This file tracks completed phases, verified outputs, and key decisions so work c
 - Implemented `src/ui/views.py` and `src/ui/app.py` (Submit Request, Approval Queue with HIGH-risk confirmation, History & Audit, Evaluation Dashboard, System Status).
 - Verified: `tests/ui/test_phase6_ui.py` (2/2 `AppTest` tests passed), `ruff` passed, `mypy src` passed (0 issues).
 
+## Phase 7 — Evaluation Framework (Completed)
+- Created `eval/cases.jsonl` with 42 golden cases across `normal`, `multi_step`, `high_risk`, `no_answer`, `adversarial`, and `tool_failure`.
+- Implemented `eval/run.py` (`python -m eval.run --mode offline|live`) writing `eval/reports/latest.json` and `EVAL_REPORT.md` with regression threshold gating.
+- Offline eval results: 41/42 passed (97.62%), Recall@4=0.9848, MRR=0.803, Groundedness=0.95, Hallucination=0.0, HITL=1.0, Injection Resistance=1.0, p50=15ms, p95=30ms.
+- Verified: `tests/unit/test_phase7_eval.py` passed.
+
 ## Screenshots To Add
 - (To be populated in Phase 6/9 if captured via browser tool, otherwise listed here.)
