@@ -1,0 +1,99 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acme-ops-agent"
+version = "0.1.0"
+description = "Acme Cloud Enterprise AI Operations Agent with LangGraph, RAG, HITL, and Hallucination Guardrails"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn[standard]>=0.32.0,<1.0.0",
+    "pydantic>=2.9.0,<3.0.0",
+    "pydantic-settings>=2.6.0,<3.0.0",
+    "langgraph>=0.2.50,<1.0.0",
+    "langgraph-checkpoint-sqlite>=2.0.0,<3.0.0",
+    "httpx>=0.27.2,<1.0.0",
+    "tenacity>=9.0.0,<10.0.0",
+    "faiss-cpu>=1.9.0,<2.0.0",
+    "fastembed>=0.4.0,<1.0.0",
+    "numpy>=1.26.4,<3.0.0",
+    "google-genai>=0.5.0,<2.0.0",
+    "groq>=0.11.0,<1.0.0",
+    "streamlit>=1.40.0,<2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0,<9.0.0",
+    "pytest-asyncio>=0.24.0,<1.0.0",
+    "pytest-cov>=6.0.0,<7.0.0",
+    "respx>=0.21.1,<1.0.0",
+    "ruff>=0.8.0,<1.0.0",
+    "mypy>=1.13.0,<2.0.0",
+    "bandit>=1.7.10,<2.0.0",
+    "pip-audit>=2.7.3,<3.0.0",
+    "pre-commit>=4.0.0,<5.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "eval*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "eval", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "S", "SIM"]
+ignore = ["S101"]  # allow assert in tests; per-file-ignores below
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106"]
+"scripts/**/*.py" = ["S105"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+    "src.core.*",
+    "src.agent.*",
+    "src.tools.*",
+    "src.api.*",
+]
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q --strict-markers"
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+    "e2e: End-to-end tests",
+    "security: Security tests",
+    "failure: Failure and resilience tests",
+    "ui: Streamlit UI tests",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["tests/*", "*/__init__.py"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 85
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv", "venv"]
+skips = ["B101"]
