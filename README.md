@@ -2,6 +2,9 @@
 
 [![CI](https://github.com/aryantyagi-10/Incedo-mini-project/actions/workflows/ci.yml/badge.svg)](https://github.com/aryantyagi-10/Incedo-mini-project/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7)](https://incedo-mini-project.onrender.com)
+
+**Live Deployment:** https://incedo-mini-project.onrender.com *(free-tier Render spins down after 15 min idle; allow ~1 min on cold start)*
 
 An enterprise-grade AI operations agent for **Acme Cloud** built with **FastAPI**, **LangGraph**, **FAISS + fastembed**, **SQLite**, and **Streamlit**. It automates policy-grounded customer support, deterministic SLA credit calculations, incident ticketing, and human-in-the-loop (HITL) approvals for high-risk actions with strict hallucination guardrails and zero-trust security isolation.
 
@@ -79,7 +82,7 @@ Default dev API keys in `.env.example` (for local testing):
   - **Submitter:** `submit`
   - **Approver:** `approve`
   - **Admin:** `101010`
-1. Open the app URL (`http://localhost:8501` locally, or your deployed Render URL) and paste a role key (`submit` for Submitter, `approve` for Approver, or `101010` for Admin) into **API Key** -> **Sign In**.
+1. Open the live app at **https://incedo-mini-project.onrender.com** (or `http://localhost:8501` locally) and paste a role key (`submit` for Submitter, `approve` for Approver, or `101010` for Admin) into **API Key** -> **Sign In**.
 2. On **Submit Request**, pick an example or type a query (e.g., *"Customer #4821 says they were double-charged..."* or *"Open a P2 ticket for the login outage and notify the on-call engineer."*).
 3. Inspect the structured **Answer**, **Confidence / Groundedness** scores, **Reasoning Steps**, **Citations**, and **Tool Calls**.
 4. For `HIGH`-risk actions (`send_email`, `issue_refund`), sign in with the **Approver** key (`acme-approver-dev-key-change-me`), open **Approval Queue**, review/edit the payload, check the confirmation box, and click **Approve** or **Reject** (reason required).
