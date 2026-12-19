@@ -5,7 +5,7 @@
 If you discover a security vulnerability in **Acme Cloud AI Ops Agent**, please report it responsibly:
 
 1. **Do not** open a public GitHub issue for security vulnerabilities.
-2. Email the maintainers or use GitHub Private Vulnerability Reporting on `<OWNER>/<REPO>` (replace with your repository).
+2. Email the maintainers or use GitHub Private Vulnerability Reporting on `aryantyagi-10/Incedo-mini-project`.
 3. Include a clear description, reproduction steps, and potential impact.
 
 We aim to acknowledge reports within **48 hours** and provide a remediation timeline within **5 business days**.

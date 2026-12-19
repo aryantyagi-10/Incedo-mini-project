@@ -1,8 +1,6 @@
 # Acme Cloud AI Ops Agent
 
-> **Placeholder Notice:** Replace `<OWNER>/<REPO>` in badges/URLs below with your GitHub username and repository name before pushing.
-
-[![CI](https://github.com/<OWNER>/<REPO>/actions/workflows/ci.yml/badge.svg)](https://github.com/<OWNER>/<REPO>/actions/workflows/ci.yml)
+[![CI](https://github.com/aryantyagi-10/Incedo-mini-project/actions/workflows/ci.yml/badge.svg)](https://github.com/aryantyagi-10/Incedo-mini-project/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 An enterprise-grade AI operations agent for **Acme Cloud** built with **FastAPI**, **LangGraph**, **FAISS + fastembed**, **SQLite**, and **Streamlit**. It automates policy-grounded customer support, deterministic SLA credit calculations, incident ticketing, and human-in-the-loop (HITL) approvals for high-risk actions with strict hallucination guardrails and zero-trust security isolation.
@@ -71,10 +69,17 @@ uvicorn src.api.app:app --host 127.0.0.1 --port 8000
 # Terminal 2: Start UI
 streamlit run src/ui/app.py --server.port 8501
 ```
-Default dev API keys in `.env.example`:
-- Submitter: `acme-submitter-dev-key-change-me`
-- Approver: `acme-approver-dev-key-change-me`
-- Admin: `acme-admin-dev-key-change-me`
+Default dev API keys in `.env.example` (for signing in to the UI / API):
+- **Submitter** (submit requests, view Eval Dashboard): `acme-submitter-dev-key-change-me`
+- **Approver** (approve/reject/edit HIGH-risk actions, view Audit Log): `acme-approver-dev-key-change-me`
+- **Admin** (full access): `acme-admin-dev-key-change-me`
+
+### How to Use the UI
+1. Open `http://localhost:8501` and paste a role key above (e.g., `acme-submitter-dev-key-change-me`) into **API Key** -> **Sign In**.
+2. On **Submit Request**, pick an example or type a query (e.g., *"Customer #4821 says they were double-charged..."* or *"Open a P2 ticket for the login outage and notify the on-call engineer."*).
+3. Inspect the structured **Answer**, **Confidence / Groundedness** scores, **Reasoning Steps**, **Citations**, and **Tool Calls**.
+4. For `HIGH`-risk actions (`send_email`, `issue_refund`), sign in with the **Approver** key (`acme-approver-dev-key-change-me`), open **Approval Queue**, review/edit the payload, check the confirmation box, and click **Approve** or **Reject** (reason required).
+5. To use a live LLM instead of `FakeLLM`, set `LLM_PROVIDER=groq` + `GROQ_API_KEY=...` (or `LLM_PROVIDER=gemini` + `GEMINI_API_KEY=...`) in `.env` and restart `docker compose up -d`.
 
 ---
 
@@ -213,4 +218,4 @@ curl -s -X POST http://127.0.0.1:8011/v1/requests \
 ---
 
 ## License
-MIT License — see [LICENSE](LICENSE) (replace `<YEAR>` and `<NAME>` placeholders).
+MIT License — see [LICENSE](LICENSE).
