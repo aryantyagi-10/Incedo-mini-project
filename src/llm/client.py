@@ -133,7 +133,7 @@ class GroqClient:
     provider_name = "groq"
 
     def __init__(
-        self, api_key: str, model: str = "llama-3.1-8b-instant", timeout: float = 20.0
+        self, api_key: str, model: str = "openai/gpt-oss-20b", timeout: float = 20.0
     ) -> None:
         self.api_key = api_key
         self.model = model

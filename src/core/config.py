@@ -44,7 +44,7 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.0-flash"
     groq_api_key: str = ""
-    groq_model: str = "llama-3.1-8b-instant"
+    groq_model: str = "openai/gpt-oss-20b"
     llm_timeout_seconds: float = Field(default=20.0, gt=0.0, le=120.0)
     llm_max_tokens_per_request: int = Field(default=4096, ge=256, le=32768)
 
