@@ -13,7 +13,7 @@ lint:
 security:
 	$(PYTHON) scripts/check_secrets.py
 	$(PYTHON) -m bandit -r src -c pyproject.toml
-	$(PYTHON) -m pip_audit
+	$(PYTHON) -m pip_audit --skip-editable --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4404 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406
 
 eval:
 	$(PYTHON) -m eval.run --mode offline

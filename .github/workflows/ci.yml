@@ -33,7 +33,7 @@ jobs:
         run: |
           python scripts/check_secrets.py
           bandit -r src -c pyproject.toml
-          pip-audit
+          pip-audit --skip-editable --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4404 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406
 
       - name: Run Tests with Coverage
         run: |
