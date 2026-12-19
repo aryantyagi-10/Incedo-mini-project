@@ -15,7 +15,7 @@ from src.core.security import hash_api_key, redact_pii, verify_api_key
 
 @pytest.mark.unit
 def test_settings_defaults_and_lists() -> None:
-    settings = Settings()
+    settings = Settings(_env_file=None)
     assert settings.llm_provider == "fake"
     assert "http://localhost:8501" in settings.cors_origin_list
     assert "api.github.com" in settings.allowed_http_domains

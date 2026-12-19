@@ -46,7 +46,7 @@ class Settings(BaseSettings):
     groq_api_key: str = ""
     groq_model: str = "openai/gpt-oss-20b"
     llm_timeout_seconds: float = Field(default=20.0, gt=0.0, le=120.0)
-    llm_max_tokens_per_request: int = Field(default=4096, ge=256, le=32768)
+    llm_max_tokens_per_request: int = Field(default=8192, ge=256, le=32768)
 
     # Agent & Verification Guardrails
     agent_max_steps: int = Field(default=8, ge=1, le=20)

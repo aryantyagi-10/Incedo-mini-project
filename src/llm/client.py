@@ -426,7 +426,7 @@ class ResilientLLMClient:
                 retry=retry_if_exception_type(TransientLLMError),
                 reraise=True,
             )
-            resp = retrying(client.generate_json, sys_p, usr_p, temp, 1024)
+            resp = retrying(client.generate_json, sys_p, usr_p, temp, 2048)
             cb.record_success()
             return resp
         except Exception:
