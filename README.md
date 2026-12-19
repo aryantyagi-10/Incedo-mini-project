@@ -69,13 +69,17 @@ uvicorn src.api.app:app --host 127.0.0.1 --port 8000
 # Terminal 2: Start UI
 streamlit run src/ui/app.py --server.port 8501
 ```
-Default dev API keys in `.env.example` (for signing in to the UI / API):
+Default dev API keys in `.env.example` (for local testing):
 - **Submitter** (submit requests, view Eval Dashboard): `acme-submitter-dev-key-change-me`
 - **Approver** (approve/reject/edit HIGH-risk actions, view Audit Log): `acme-approver-dev-key-change-me`
 - **Admin** (full access): `acme-admin-dev-key-change-me`
 
-### How to Use the UI
-1. Open `http://localhost:8501` and paste a role key above (e.g., `acme-submitter-dev-key-change-me`) into **API Key** -> **Sign In**.
+### How to Test the Live Demo / UI
+- **Live Render Demo Keys:**
+  - **Submitter:** `submit`
+  - **Approver:** `approve`
+  - **Admin:** `101010`
+1. Open the app URL (`http://localhost:8501` locally, or your deployed Render URL) and paste a role key (`submit` for Submitter, `approve` for Approver, or `101010` for Admin) into **API Key** -> **Sign In**.
 2. On **Submit Request**, pick an example or type a query (e.g., *"Customer #4821 says they were double-charged..."* or *"Open a P2 ticket for the login outage and notify the on-call engineer."*).
 3. Inspect the structured **Answer**, **Confidence / Groundedness** scores, **Reasoning Steps**, **Citations**, and **Tool Calls**.
 4. For `HIGH`-risk actions (`send_email`, `issue_refund`), sign in with the **Approver** key (`acme-approver-dev-key-change-me`), open **Approval Queue**, review/edit the payload, check the confirmation box, and click **Approve** or **Reject** (reason required).
