@@ -4,7 +4,7 @@ services:
       context: .
       target: api
     env_file:
-      - .env.example
+      - .env
     environment:
       APP_ENV: production
       API_HOST: 0.0.0.0
